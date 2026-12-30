@@ -1,0 +1,21 @@
+name: Supabase унтраахгүй барих
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Өгөгдлийн сан руу хандах
+        run: |
+          for i in 1 2 3; do
+            curl -fsS -X POST "https://lftnvjxilcoqzccwkaie.supabase.co/rest/v1/rpc/ping" -H "apikey: sb_publishable_hqYgyRu9TAW2qLI4NiMyyA_-Mlk0Gah" -H "Content-Type: application/json" -d "{}"
+            sleep 5
+          done
+      - name: Хуваарийг идэвхтэй байлгах
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keep-awake.yml/enable"
